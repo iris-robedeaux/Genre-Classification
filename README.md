@@ -96,46 +96,6 @@ All settings are in one block at the top of `src/song_genre_clustering.py`.
 6. **Genre map:** LDA on genre families, plus a dendrogram of family centroids.
 7. **Over time:** genre map per decade, family trajectories, pairwise genre distances with bootstrap intervals, feature trends with and without Classical/Ambient, and genre and cluster mix by decade.
 
-## Results (k = 4, seed 24)
-
-| Method | ARI | NMI | Hit rate |
-| --- | --- | --- | --- |
-| Ward (this project) | 0.24 | 0.28 | 0.54 |
-| K-means, same k | 0.25 | 0.34 | 0.57 |
-| Shuffled clusters | 0.00 | 0.00 | 0.38 |
-
-Silhouette is highest at k = 2 (0.22); cophenetic correlation is 0.50.
-
-| Cluster | Songs | Profile | Mostly |
-| --- | --- | --- | --- |
-| 1 | 2,234 | Acoustic, lower energy | Classical, Country/Folk |
-| 2 | 3,771 | Instrumental, acoustic, slow | Classical, Ambient |
-| 3 | 968 | Speechy, danceable | Hip-hop / Rap |
-| 4 | 5,027 | Energetic, loud | Rock, Electronic, Country, Pop |
-
-![Genre map](figures/genre_map_lda.png)
-
-![Genre pair distances by decade](figures/genre_pair_distance_by_decade.png)
-
-### Comparison with prior work
-
-[GenreClassifier](https://github.com/EricHeidbreder/GenreClassifier) trained a supervised SVC on Spotify features from a similar Spotify scrape and reported 78.4% accuracy on 5 genres and 50.6% on 10. `compare_heidbreder.py` rebuilds that setup on this data:
-
-| | 5 genres | 10 genres |
-| --- | --- | --- |
-| Their SVC (reported) | 78.4% | 50.6% |
-| SVC on this data, balanced accuracy | 78.9% | 46.9% |
-| Ward clustering, matched accuracy (no labels) | 58.6% | 34.7% |
-| Chance | 20% | 10% |
-
-## Limitations
-
-- Structure is soft: silhouette stays below 0.25.
-- Genre tags are usually assigned per artist and are multi-genre; the 13 families come from our own keyword rules.
-- Key is 2 of 11 columns (about 18% of every distance) and causes some clusters to split on key rather than sound.
-- The sample is unbalanced over time (Classical-heavy early decades), and 2020 is a single year.
-- The script's automatic cluster names (`describe_cluster`) are unreliable; cluster names above come from the profiles and genre composition.
-
 ## License
 
 MIT; see [LICENSE](LICENSE).
